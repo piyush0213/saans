@@ -139,7 +139,8 @@ def windows(series: dict, start_iso: str, activity_key="walk", profile_key="adul
         worst = max(cs, key=lambda c: c["pm25"])
         alts = []
         for c in sorted(cs, key=lambda c: c["pm25"]):
-            if abs(c["i"] - best["i"]) >= D + 1 and all(abs(c["i"] - a["i"]) >= D + 1 for a in alts):
+            ok = c["pm25"] <= max(best["pm25"] * 1.25, best["pm25"] + 10) and abs(c["i"] - worst["i"]) >= D
+            if ok and abs(c["i"] - best["i"]) >= D + 1 and all(abs(c["i"] - a["i"]) >= D + 1 for a in alts):
                 alts.append(c)
             if len(alts) == 2:
                 break

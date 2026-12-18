@@ -18,6 +18,7 @@ import numpy as np
 
 from . import openaq, openmeteo, store
 from .features import WX_COLS, build
+from .geo import km
 
 IST = timezone(timedelta(hours=5, minutes=30))
 MODEL_DIR = Path(os.environ.get("MODEL_DIR", Path(__file__).resolve().parents[1] / "model"))
@@ -52,9 +53,23 @@ def refresh_stations(force=False):
         for s in st:
             parts = [p.strip() for p in s["name"].split(",")]
             s["city"] = s["city"] or (parts[-1] if len(parts) > 1 else None)
+        _fill_cities(st)
         meta = {"fetched": time.time(), "stations": st}
         store.put("meta/stations.json", meta)
     return meta["stations"]
+
+
+def _fill_cities(st):
+    """Some monitors come with a bare name ("Sector") and no city: borrow the nearest named monitor's city."""
+    named = [s for s in st if s.get("city")]
+    for s in st:
+        if s.get("city") or not named:
+            continue
+        d, n = min((km(s["lat"], s["lon"], o["lat"], o["lon"]), i) for i, o in enumerate(named))
+        if d < 25:
+            s["city"] = named[n]["city"]
+            if "," not in s["name"]:
+                s["name"] = f"{s['name']}, {s['city']}"
 
 
 def refresh_met(stations, max_age_s=3 * 3600, force=False):
@@ -74,6 +89,17 @@ def refresh_met(stations, max_age_s=3 * 3600, force=False):
     return out
 
 
+def _spike(h, v):
+    """A sudden jump to several times the recent level (e.g. 79 -> 519) is a sensor fault, not smog."""
+    prev = [x for _, x in sorted(h.items())[-6:] if x is not None]
+    if v is None or not 0.5 <= v <= 1000:
+        return True
+    if len(prev) >= 3:
+        med = sorted(prev)[len(prev) // 2]
+        return v > 300 and v > 4 * med
+    return False
+
+
 def update_history(stations, warm_limit=40):
     hist = store.get("state/history.json") or {}
     latest = openaq.latest(since_hours=6)
@@ -84,7 +110,9 @@ def update_history(stations, warm_limit=40):
         sid = str(s["id"])
         h = hist.setdefault(sid, {})
         if s["id"] in latest:
-            h[ist_hour(latest[s["id"]]["utc"])] = latest[s["id"]]["value"]
+            v = latest[s["id"]]["value"]
+            if not _spike(h, v):
+                h[ist_hour(latest[s["id"]]["utc"])] = v
         if len(h) < 6 and warmed < warm_limit and s.get("sensor"):
             try:
                 for utc, v in openaq.sensor_hours(s["sensor"], 48).items():

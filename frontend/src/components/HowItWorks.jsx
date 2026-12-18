@@ -43,7 +43,7 @@ export default function HowItWorks() {
       {card && (
         <section className="panel">
           <h2>Tested on this winter, which the model never saw</h2>
-          <p className="muted">Trained on {card.trained_on.toLowerCase()} from {card.stations} monitors ({card.train_rows.toLocaleString()} samples). Tested on {card.tested_on.toLowerCase()} ({card.test_rows.toLocaleString()} forecasts). Mean absolute error in µg/m³, lower is better.</p>
+          <p className="muted">Trained on {card.trained_on} from {card.stations} monitors ({card.train_rows.toLocaleString()} samples). Tested on {card.tested_on} ({card.test_rows.toLocaleString()} forecasts). Mean absolute error in µg/m³, lower is better.</p>
           <div className="kpis">
             <div><b>{card.improvement_vs_cams_pct}%</b><span>lower error than the raw Copernicus forecast</span></div>
             <div><b>{Math.round(card.p10_p90_coverage * 100)}%</b><span>of real readings fell inside the 80% range</span></div>

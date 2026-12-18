@@ -64,7 +64,8 @@ def city_summary(limit=12):
     fc = forecast()
     by = {}
     for s in fc["stations"]:
-        if s["age_h"] <= 3 and s.get("city"):
+        # readings under 3 ug/m3 in an Indian winter are almost always a faulty sensor
+        if s["age_h"] <= 3 and s.get("city") and s["last_value"] >= 3:
             by.setdefault(s["city"], []).append(s["last_value"])
     rows = [{"city": c, "pm25": round(sorted(v)[len(v) // 2]), "monitors": len(v)} for c, v in by.items()]
     rows.sort(key=lambda r: -r["pm25"])

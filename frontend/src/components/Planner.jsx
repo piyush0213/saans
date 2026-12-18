@@ -30,7 +30,7 @@ export default function Planner({ stations, place, setPlace }) {
     if (!place) return
     setLoading(true); setErr(null)
     api.plan({ lat: place.lat, lon: place.lon, name: place.name, activity, profile, duration, usual: usual === '' ? undefined : usual })
-      .then((r) => { setRes(r); setDay(0) }).catch((e) => setErr(e.message)).finally(() => setLoading(false))
+      .then((r) => { setRes(r); setDay(r.plan.days.length > 1 && r.plan.days[0].hourly.length < 6 ? 1 : 0) }).catch((e) => setErr(e.message)).finally(() => setLoading(false))
   }, [place, profile, activity, duration, usual])
 
   const d = res?.plan?.days?.[day]
