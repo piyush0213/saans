@@ -35,7 +35,26 @@ cleanest window for *the person* going out and *what they are doing*, plus how s
 - **Honest split by time:** trained on winter 2025-26; the 80% range calibrated with split-conformal on Nov 1-20 2026;
   tested on **Nov 21 - Dec 14 2026**, which the model never saw.
 
-_METRICS_
+### Results on unseen days (90 monitors, 249,217 test forecasts)
+
+Mean absolute error in µg/m³ (lower is better):
+
+| Hours ahead | Saans | Copernicus CAMS (raw) | "Same as now" | Same hour yesterday |
+|---|---|---|---|---|
+| 1-6 h | **14.5** | 37.3 | 20.1 | 18.2 |
+| 7-24 h | **16.3** | 38.0 | 23.7 | 19.4 |
+| 25-48 h | **18.8** | 38.6 | 26.9 | 23.6 |
+| 49-72 h | **19.6** | 38.6 | 29.3 | 25.9 |
+
+- **52.9% lower error** than the raw Copernicus forecast, 31.3% lower than "same as now".
+- **When the monitor's last reading is 4+ hours old:** error 18.5 vs 27.1 for trusting the stale reading.
+- **Right AQI band:** 56% vs 35% for raw CAMS.
+- **80% range** holds 86% of real readings (was 69% before conformal calibration).
+- **The product question**: at 8 PM, pick tomorrow's 2-hour walk (6 AM-8 PM). Over 1,012 station-days, Saans' pick was within
+  10 µg/m³ of the truly cleanest window on **81.8%** of days (CAMS 72.1%,
+  a fixed 7 AM walk 33.6%). Average excess PM2.5 vs the best window: 6.0 vs 27.0 µg/m³ for 7 AM.
+
+Full card: [`backend/model/model_card.json`](backend/model/model_card.json). A live, self-updating scoreboard is on the site.
 
 ## AWS architecture
 

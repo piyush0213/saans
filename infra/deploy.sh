@@ -13,17 +13,21 @@ TAG=$(date +%Y%m%d%H%M%S)
 aws ecr describe-repositories --repository-names $REPO --region $REGION >/dev/null 2>&1 || \
   aws ecr create-repository --repository-name $REPO --region $REGION >/dev/null
 aws ecr get-login-password --region $REGION | docker login --username AWS --password-stdin $REG
-docker build --platform linux/amd64 --provenance=false -t $REG/$REPO:$TAG backend
-docker push $REG/$REPO:$TAG
+if [ -n "${IMAGE_TAG:-}" ]; then TAG=$IMAGE_TAG; else
+  docker build --platform linux/amd64 --provenance=false -t $REG/$REPO:$TAG backend
+  docker push $REG/$REPO:$TAG
+fi
 
 aws cloudformation deploy --region $REGION --stack-name $STACK --template-file infra/template.yaml \
   --capabilities CAPABILITY_IAM CAPABILITY_AUTO_EXPAND --no-fail-on-empty-changeset \
-  --parameter-overrides ImageUri=$REG/$REPO:$TAG OpenAQKey="$OPENAQ_API_KEY"
+  --parameter-overrides ImageUri=$REG/$REPO:$TAG OpenAQKey="$OPENAQ_API_KEY" EnableCdn=${ENABLE_CDN:-true}
 
 out() { aws cloudformation describe-stacks --region $REGION --stack-name $STACK --query "Stacks[0].Outputs[?OutputKey=='$1'].OutputValue" --output text; }
 SITE_BUCKET=$(out SiteBucketName); DIST=$(out DistributionId); URL=$(out SiteUrl)
+API=$(out ApiBase); AGENT=$(out AgentUrl)
 
 (cd frontend && npm run build)
+echo "window.SAANS={api:'$API',agent:'$AGENT'}" > frontend/dist/config.js
 aws s3 sync frontend/dist s3://$SITE_BUCKET --delete --region $REGION
-aws cloudfront create-invalidation --distribution-id $DIST --paths "/*" >/dev/null
+[ "$DIST" != "none" ] && aws cloudfront create-invalidation --distribution-id $DIST --paths "/*" >/dev/null
 echo "Live at $URL"
