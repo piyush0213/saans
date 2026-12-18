@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 430" font-family="Inter,system-ui,sans-serif" font-size="13">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5f6b80"/></marker>
+    <style>.b{fill:#fff;stroke:#d5dbe7;stroke-width:1.5;rx:12}.o{fill:#fff4e5;stroke:#f29d38}.t{font-weight:700;fill:#14203a}.s{fill:#5f6b80;font-size:11.5px}.l{stroke:#5f6b80;stroke-width:1.5;fill:none;marker-end:url(#a)}.h{font-size:12px;font-weight:700;fill:#2741b8;letter-spacing:.08em}</style>
+  </defs>
+  <text x="20" y="24" class="h">DATA</text>
+  <rect class="b" x="20" y="36" width="210" height="62" rx="12"/><text x="34" y="60" class="t">OpenAQ live API</text><text x="34" y="80" class="s">578 CPCB / state monitors, hourly</text>
+  <rect class="b" x="20" y="112" width="210" height="62" rx="12"/><text x="34" y="136" class="t">Open-Meteo</text><text x="34" y="156" class="s">Copernicus CAMS + weather, 4 days</text>
+  <rect class="b o" x="20" y="188" width="210" height="62" rx="12"/><text x="34" y="212" class="t">AWS Open Data: OpenAQ</text><text x="34" y="232" class="s">S3 archive, training data</text>
+
+  <text x="290" y="24" class="h">EVERY HOUR</text>
+  <rect class="b o" x="290" y="36" width="190" height="62" rx="12"/><text x="304" y="60" class="t">Amazon EventBridge</text><text x="304" y="80" class="s">Scheduler, :20 every hour</text>
+  <rect class="b o" x="290" y="112" width="190" height="100" rx="12"/><text x="304" y="136" class="t">Lambda: ingest</text><text x="304" y="156" class="s">clean readings, 48 h history</text><text x="304" y="174" class="s">LightGBM p10/p50/p90 × 72 h</text><text x="304" y="192" class="s">grade yesterday's forecasts</text>
+  <rect class="b o" x="290" y="228" width="190" height="62" rx="12"/><text x="304" y="252" class="t">AWS Secrets Manager</text><text x="304" y="272" class="s">OpenAQ key</text>
+  <rect class="b" x="20" y="300" width="210" height="62" rx="12"/><text x="34" y="324" class="t">Training (offline)</text><text x="34" y="344" class="s">LightGBM quantile, time split</text>
+
+  <text x="540" y="24" class="h">STORE</text>
+  <rect class="b o" x="540" y="112" width="180" height="100" rx="12"/><text x="554" y="136" class="t">Amazon S3</text><text x="554" y="156" class="s">forecast.json</text><text x="554" y="174" class="s">history, scoreboard</text><text x="554" y="192" class="s">model card</text>
+  <rect class="b o" x="540" y="250" width="180" height="62" rx="12"/><text x="554" y="274" class="t">Amazon DynamoDB</text><text x="554" y="294" class="s">alert subscribers</text>
+
+  <text x="780" y="24" class="h">SERVE</text>
+  <rect class="b o" x="780" y="36" width="140" height="62" rx="12"/><text x="794" y="60" class="t">API Gateway</text><text x="794" y="80" class="s">+ Lambda: api</text>
+  <rect class="b o" x="780" y="112" width="140" height="80" rx="12"/><text x="794" y="136" class="t">Lambda: agent</text><text x="794" y="156" class="s">Strands Agents</text><text x="794" y="174" class="s">Amazon Bedrock Nova</text>
+  <rect class="b o" x="780" y="250" width="140" height="80" rx="12"/><text x="794" y="274" class="t">Lambda: alerts</text><text x="794" y="294" class="s">8 PM IST digest</text><text x="794" y="312" class="s">via Amazon SNS</text>
+
+  <rect class="b o" x="970" y="36" width="115" height="156" rx="12"/><text x="984" y="60" class="t">CloudFront</text><text x="984" y="80" class="s">React site</text><text x="984" y="98" class="s">from S3,</text><text x="984" y="116" class="s">/api cached,</text><text x="984" y="134" class="s">/agent</text>
+  <rect class="b" x="970" y="250" width="115" height="80" rx="12"/><text x="984" y="274" class="t">📧 Email</text><text x="984" y="294" class="s">tomorrow's</text><text x="984" y="312" class="s">best window</text>
+
+  <path class="l" d="M230 67H260V150H288"/><path class="l" d="M230 143H288"/><path class="l" d="M125 250V298"/>
+  <path class="l" d="M230 331H262V200H288"/><path class="l" d="M385 98V110"/><path class="l" d="M385 228V214"/>
+  <path class="l" d="M480 162H538"/><path class="l" d="M720 140H750V67H778"/><path class="l" d="M720 152H778"/>
+  <path class="l" d="M720 190H750V280H778"/><path class="l" d="M720 281H778"/><path class="l" d="M920 67H968"/>
+  <path class="l" d="M920 152H968"/><path class="l" d="M920 290H968"/><path class="l" d="M780 80H740V250" stroke-dasharray="4 3"/>
+</svg>

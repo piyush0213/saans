@@ -1,0 +1,139 @@
+{
+ "trained_on": "Winter 2025-26 (Nov 1 - Jan 31), hourly",
+ "calibrated_on": "Nov 1 - 20 2026",
+ "tested_on": "Nov 21 - Dec 14 2026 (unseen)",
+ "stations": 35,
+ "train_rows": 305449,
+ "test_rows": 96618,
+ "mae_by_horizon": [
+  {
+   "horizon": "1-6 h",
+   "n": 8363,
+   "saans": 14.5,
+   "cams": 33.7,
+   "persistence": 19.0,
+   "same_hour_yesterday": 16.7
+  },
+  {
+   "horizon": "7-24 h",
+   "n": 24655,
+   "saans": 16.1,
+   "cams": 34.6,
+   "persistence": 22.1,
+   "same_hour_yesterday": 17.7
+  },
+  {
+   "horizon": "25-48 h",
+   "n": 32061,
+   "saans": 18.4,
+   "cams": 35.8,
+   "persistence": 25.2,
+   "same_hour_yesterday": 21.9
+  },
+  {
+   "horizon": "49-72 h",
+   "n": 31539,
+   "saans": 19.0,
+   "cams": 35.6,
+   "persistence": 27.6,
+   "same_hour_yesterday": 24.4
+  }
+ ],
+ "mae_overall": {
+  "saans": 17.7,
+  "cams": 35.2,
+  "persistence": 24.7
+ },
+ "improvement_vs_cams_pct": 49.9,
+ "improvement_vs_persistence_pct": 28.4,
+ "stale_reading_mae": {
+  "saans": 18.0,
+  "persistence": 25.4
+ },
+ "p10_p90_coverage": 0.849,
+ "conformal_log_margin": 0.1633,
+ "coverage_before_conformal": 0.647,
+ "calibration_rows": 107871,
+ "aqi_band_accuracy": {
+  "saans": 0.568,
+  "cams": 0.396
+ },
+ "window_regret": {
+  "saans": {
+   "mean_regret_ugm3": 5.9,
+   "within_10ug_of_best_pct": 82.8
+  },
+  "cams": {
+   "mean_regret_ugm3": 8.2,
+   "within_10ug_of_best_pct": 75.6
+  },
+  "habit_7am": {
+   "mean_regret_ugm3": 26.5,
+   "within_10ug_of_best_pct": 35.4
+  },
+  "habit_6pm": {
+   "mean_regret_ugm3": 17.8,
+   "within_10ug_of_best_pct": 41.6
+  },
+  "n_station_days": 401
+ },
+ "feature_importance": [
+  {
+   "feature": "y_samehour",
+   "gain": 0.2976
+  },
+  {
+   "feature": "y_m24",
+   "gain": 0.1316
+  },
+  {
+   "feature": "cams_tgt",
+   "gain": 0.0693
+  },
+  {
+   "feature": "vis_tgt",
+   "gain": 0.0571
+  },
+  {
+   "feature": "bias24",
+   "gain": 0.0476
+  },
+  {
+   "feature": "temp_tgt",
+   "gain": 0.0438
+  },
+  {
+   "feature": "y0",
+   "gain": 0.0412
+  },
+  {
+   "feature": "y_m3",
+   "gain": 0.0363
+  },
+  {
+   "feature": "wind_tgt",
+   "gain": 0.0319
+  },
+  {
+   "feature": "wdir_sin",
+   "gain": 0.0316
+  },
+  {
+   "feature": "blh_tgt",
+   "gain": 0.0307
+  },
+  {
+   "feature": "rh_tgt",
+   "gain": 0.029
+  }
+ ],
+ "trees": {
+  "q10": 1500,
+  "q50": 1500,
+  "q90": 1500
+ },
+ "sources": [
+  "OpenAQ archive on AWS Open Data (s3://openaq-data-archive), CPCB monitors",
+  "Copernicus CAMS global forecast and weather via Open-Meteo"
+ ]
+}

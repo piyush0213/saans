@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.localstore/
+ml/data/
+__pycache__/
+*.pyc
+*.log
+.env
+.aws-sam/
