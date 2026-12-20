@@ -18,16 +18,34 @@ if [ -n "${IMAGE_TAG:-}" ]; then TAG=$IMAGE_TAG; else
   docker push $REG/$REPO:$TAG
 fi
 
+# HTTPS site on Amplify Hosting (works on accounts where CloudFront is not enabled yet).
+APP=$(aws amplify list-apps --region $REGION --query "apps[?name=='$STACK'].appId | [0]" --output text)
+if [ "$APP" = "None" ]; then
+  APP=$(aws amplify create-app --name $STACK --platform WEB --region $REGION --query app.appId --output text)
+  aws amplify create-branch --app-id $APP --branch-name main --stage PRODUCTION --region $REGION >/dev/null
+fi
+PUBLIC_URL="https://main.$APP.amplifyapp.com"
+
 aws cloudformation deploy --region $REGION --stack-name $STACK --template-file infra/template.yaml \
   --capabilities CAPABILITY_IAM CAPABILITY_AUTO_EXPAND --no-fail-on-empty-changeset \
-  --parameter-overrides ImageUri=$REG/$REPO:$TAG OpenAQKey="$OPENAQ_API_KEY" EnableCdn=${ENABLE_CDN:-true}
+  --parameter-overrides ImageUri=$REG/$REPO:$TAG OpenAQKey="$OPENAQ_API_KEY" EnableCdn=${ENABLE_CDN:-false} PublicUrl="$PUBLIC_URL"
 
 out() { aws cloudformation describe-stacks --region $REGION --stack-name $STACK --query "Stacks[0].Outputs[?OutputKey=='$1'].OutputValue" --output text; }
 SITE_BUCKET=$(out SiteBucketName); DIST=$(out DistributionId); URL=$(out SiteUrl)
 API=$(out ApiBase); AGENT=$(out AgentUrl)
 
+# Set ENABLE_AGENT=true once Amazon Bedrock access is granted; without it the chat tab stays hidden.
+[ "${ENABLE_AGENT:-false}" = "true" ] || AGENT=""
+
 (cd frontend && npm run build)
 echo "window.SAANS={api:'$API',agent:'$AGENT'}" > frontend/dist/config.js
 aws s3 sync frontend/dist s3://$SITE_BUCKET --delete --region $REGION
-[ "$DIST" != "none" ] && aws cloudfront create-invalidation --distribution-id $DIST --paths "/*" >/dev/null
-echo "Live at $URL"
+[ "$DIST" = "none" ] || aws cloudfront create-invalidation --distribution-id $DIST --paths "/*" >/dev/null
+
+ZIP=frontend/site.zip
+(cd frontend && python -c "import shutil; shutil.make_archive('site', 'zip', 'dist')")
+read -r JOB UPLOAD < <(aws amplify create-deployment --app-id $APP --branch-name main --region $REGION --query '[jobId,zipUploadUrl]' --output text | tr -d '\r')
+curl -sf -T $ZIP -H "Content-Type: application/zip" "$UPLOAD"
+rm $ZIP
+aws amplify start-deployment --app-id $APP --branch-name main --job-id $JOB --region $REGION >/dev/null
+echo "Live at $PUBLIC_URL"

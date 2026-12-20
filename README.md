@@ -1,6 +1,6 @@
 # Saans (साँस) · the cleanest hours to breathe this winter
 
-**Live:** http://saans-sitebucket-3xwwd4jlitjx.s3-website.ap-south-1.amazonaws.com · **Demo video:** _VIDEO_URL_
+**Live:** https://main.d12hd1kq7m4dz2.amplifyapp.com · **Demo video:** _VIDEO_URL_
 
 Every winter, North India's air gets trapped under a cold lid of air. The worst hours are often early morning,
 exactly when grandparents go for their walk, kids go to school and teams practise. Saans reads **every government
@@ -18,9 +18,12 @@ cleanest window for *the person* going out and *what they are doing*, plus how s
 | **How sure are we?** | Every answer shows which monitors it used, how far away they are, how old their last reading is, and a confidence level. A distant or hours-old reading counts for less, and the weather model takes over. |
 | **Compare places** | Two to four grounds or parks, ranked by their cleanest window and how sure each one is. For captains, schools and families. |
 | **Live map** | All ~578 monitors, coloured by band; faded if the reading is stale. |
-| **Ask Saans** | A Strands agent on **Amazon Bedrock (Nova)** that calls the same forecast tools. Hindi, Hinglish or English. |
 | **8 PM alerts** | Tomorrow's best window by email through **Amazon SNS**. |
 | **Live scoreboard** | Every hour Saans grades its own past forecasts against what the monitors later read, next to Copernicus CAMS and "same as now". |
+
+**Built, not switched on yet:** *Ask Saans*, a [Strands Agents](https://strandsagents.com) chat agent that calls the same
+forecast tools ([`backend/handlers/agent.py`](backend/handlers/agent.py)). Its Lambda is deployed, but Amazon Bedrock access on our new AWS account is
+still pending verification, so we have not been able to test its answers and the tab is hidden on the live site.
 
 ## The model and how it was tested
 
@@ -56,6 +59,21 @@ Mean absolute error in µg/m³ (lower is better):
 
 Full card: [`backend/model/model_card.json`](backend/model/model_card.json). A live, self-updating scoreboard is on the site.
 
+### Live, since launch
+
+As of 20 Dec 2026, 18:51 IST, over 82,762 graded live forecasts (mean absolute error, µg/m³):
+
+| Hours ahead | Saans | CAMS (raw) | "Same as now" |
+|---|---|---|---|
+| 1 h | 17.2 | 39.4 | **15.6** |
+| 3 h | **19.6** | 39.2 | 24.2 |
+| 6 h | **21.2** | 38.7 | 30.7 |
+| 12 h | **22.8** | 38.3 | 33.8 |
+| 24 h | 25.8 | 41.0 | **23.0** |
+
+Live, Saans beats raw CAMS at every range and "same as now" at 3 to 12 hours. It loses to "same as now" at 1 hour, and at 24 hours,
+where "same as now" also means "same hour yesterday" and the last two days were alike. Two days is a small sample; we show it anyway.
+
 ## AWS architecture
 
 ![architecture](frontend/public/architecture.svg)
@@ -63,10 +81,9 @@ Full card: [`backend/model/model_card.json`](backend/model/model_card.json). A l
 | Service | Role |
 |---|---|
 | **Amazon EventBridge Scheduler** | Runs ingest every hour, the alert digest at 8 PM IST |
-| **AWS Lambda** (container image) | `ingest`: pull readings, update 48 h history, forecast 72 h, grade past forecasts. `api`: plans, comparisons, map. `agent`: Strands + Bedrock. `alerts`: evening digest |
-| **Amazon Bedrock** (Nova Pro) | The Ask Saans agent's model |
-| **Amazon S3** | Forecasts, history, scoreboard; the website |
-| **Amazon CloudFront** | Serves the site, caches `/api` responses per query, routes `/agent` to a Lambda Function URL |
+| **AWS Lambda** (container image) | `ingest`: pull readings, update 48 h history, forecast 72 h, grade past forecasts. `api`: plans, comparisons, map. `agent`: Strands (off until Bedrock access is granted). `alerts`: evening digest |
+| **Amazon S3** | Forecasts, history, scoreboard |
+| **AWS Amplify Hosting** | Serves the React site over HTTPS |
 | **Amazon API Gateway** (HTTP API) | `/api/*` to the api Lambda |
 | **Amazon DynamoDB** | Alert subscribers |
 | **Amazon SNS** | Alert emails, one filter policy per subscriber |
@@ -75,7 +92,8 @@ Full card: [`backend/model/model_card.json`](backend/model/model_card.json). A l
 | **AWS Open Data Registry** | OpenAQ archive used for training |
 
 Everything is in [`infra/template.yaml`](infra/template.yaml) (CloudFormation + SAM transform);
-[`infra/deploy.sh`](infra/deploy.sh) builds, pushes and deploys.
+[`infra/deploy.sh`](infra/deploy.sh) builds, pushes and deploys. CloudFront is an
+optional switch in the template (`ENABLE_CDN=true`), off in the live deployment.
 
 ## Run it locally
 
@@ -98,7 +116,7 @@ Retrain: `python ml/fetch_history.py && python ml/train.py`.
 ## AI tools used
 
 Built with **Claude** (Anthropic) as a coding assistant, through the OpenBot agent app, for code, data pipeline and
-docs. **Amazon Bedrock (Nova)** powers the in-app agent.
+docs.
 
 ## Data credits
 

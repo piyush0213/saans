@@ -8,10 +8,10 @@ import HowItWorks from './components/HowItWorks.jsx'
 
 const TABS = [
   ['plan', 'Plan my outing'], ['compare', 'Compare places'], ['map', 'Live map'], ['ask', 'Ask Saans'], ['how', 'How it works'],
-]
+].filter(([k]) => k !== 'ask' || window.SAANS?.agent) // the agent needs Bedrock access; no URL, no tab
 
 export default function App() {
-  const [tab, setTab] = useState(() => (location.hash.slice(1) || 'plan'))
+  const [tab, setTab] = useState(() => { const h = location.hash.slice(1); return TABS.some(([k]) => k === h) ? h : 'plan' })
   const [stations, setStations] = useState(null)
   const [place, setPlace] = useState(null)
   useEffect(() => { api.stations().then(setStations).catch(() => setStations({ error: true })) }, [])
@@ -44,7 +44,7 @@ export default function App() {
       <footer>
         Live readings: CPCB &amp; state pollution boards via <a href="https://openaq.org" target="_blank">OpenAQ</a>.
         Forecast inputs: Copernicus CAMS &amp; weather via <a href="https://open-meteo.com" target="_blank">Open-Meteo</a>.
-        Model trained on the OpenAQ archive on the AWS Open Data Registry. Runs on AWS Lambda, DynamoDB, S3, EventBridge, SNS, Bedrock and CloudFront.
+        Model trained on the OpenAQ archive on the AWS Open Data Registry. Runs on AWS Lambda, API Gateway, S3, DynamoDB, EventBridge, SNS and Amplify Hosting.
         <br />Saans is a planning aid, not medical advice.
       </footer>
     </div>

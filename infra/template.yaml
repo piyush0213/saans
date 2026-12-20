@@ -17,7 +17,13 @@ Parameters:
     AllowedValues: ["true", "false"]
     Description: CloudFront needs a verified account; "false" serves the site from S3 website hosting instead.
 
+  PublicUrl:
+    Type: String
+    Default: ""
+    Description: HTTPS address of the site (Amplify Hosting), used in alert emails.
+
 Conditions:
+  HasPublicUrl: !Not [!Equals [!Ref PublicUrl, ""]]
   UseCdn: !Equals [!Ref EnableCdn, "true"]
   NoCdn: !Equals [!Ref EnableCdn, "false"]
 
@@ -144,7 +150,7 @@ Resources:
       Timeout: 300
       Environment:
         Variables:
-          SITE_URL: !If [UseCdn, !Sub "https://${Cdn.DomainName}", !GetAtt SiteBucket.WebsiteURL]
+          SITE_URL: !If [HasPublicUrl, !Ref PublicUrl, !If [UseCdn, !Sub "https://${Cdn.DomainName}", !GetAtt SiteBucket.WebsiteURL]]
       Policies:
         - S3ReadPolicy: {BucketName: !Ref DataBucket}
         - DynamoDBReadPolicy: {TableName: !Ref Subscribers}

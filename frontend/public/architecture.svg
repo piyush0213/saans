@@ -20,15 +20,15 @@
 
   <text x="780" y="24" class="h">SERVE</text>
   <rect class="b o" x="780" y="36" width="140" height="62" rx="12"/><text x="794" y="60" class="t">API Gateway</text><text x="794" y="80" class="s">+ Lambda: api</text>
-  <rect class="b o" x="780" y="112" width="140" height="80" rx="12"/><text x="794" y="136" class="t">Lambda: agent</text><text x="794" y="156" class="s">Strands Agents</text><text x="794" y="174" class="s">Amazon Bedrock Nova</text>
+  <rect class="b" x="780" y="112" width="140" height="80" rx="12" stroke-dasharray="5 4"/><text x="794" y="136" class="t">Lambda: agent</text><text x="794" y="156" class="s">Strands Agents</text><text x="794" y="174" class="s">off: Bedrock pending</text>
   <rect class="b o" x="780" y="250" width="140" height="80" rx="12"/><text x="794" y="274" class="t">Lambda: alerts</text><text x="794" y="294" class="s">8 PM IST digest</text><text x="794" y="312" class="s">via Amazon SNS</text>
 
-  <rect class="b o" x="970" y="36" width="115" height="156" rx="12"/><text x="984" y="60" class="t">CloudFront</text><text x="984" y="80" class="s">React site</text><text x="984" y="98" class="s">from S3,</text><text x="984" y="116" class="s">/api cached,</text><text x="984" y="134" class="s">/agent</text>
+  <rect class="b o" x="970" y="36" width="115" height="156" rx="12"/><text x="984" y="60" class="t">Amplify</text><text x="984" y="80" class="s">Hosting</text><text x="984" y="98" class="s">React site</text><text x="984" y="116" class="s">over HTTPS</text>
   <rect class="b" x="970" y="250" width="115" height="80" rx="12"/><text x="984" y="274" class="t">📧 Email</text><text x="984" y="294" class="s">tomorrow's</text><text x="984" y="312" class="s">best window</text>
 
   <path class="l" d="M230 67H260V150H288"/><path class="l" d="M230 143H288"/><path class="l" d="M125 250V298"/>
   <path class="l" d="M230 331H262V200H288"/><path class="l" d="M385 98V110"/><path class="l" d="M385 228V214"/>
   <path class="l" d="M480 162H538"/><path class="l" d="M720 140H750V67H778"/><path class="l" d="M720 152H778"/>
   <path class="l" d="M720 190H750V280H778"/><path class="l" d="M720 281H778"/><path class="l" d="M920 67H968"/>
-  <path class="l" d="M920 152H968"/><path class="l" d="M920 290H968"/><path class="l" d="M780 80H740V250" stroke-dasharray="4 3"/>
+  <path class="l" d="M920 290H968"/><path class="l" d="M780 80H740V250" stroke-dasharray="4 3"/>
 </svg>

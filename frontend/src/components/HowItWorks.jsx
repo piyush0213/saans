@@ -36,7 +36,7 @@ export default function HowItWorks() {
           <li><b>A LightGBM model</b> trained on last winter's real readings corrects CAMS at each monitor, 72 hours ahead, as three quantiles (p10, p50, p90), so every forecast carries its own uncertainty. It also knows how old a monitor's last reading is, and leans on the weather model when a station goes quiet.</li>
           <li><b>For your place</b>, nearby monitors are blended by distance and freshness, and Saans says how sure it is.</li>
           <li><b>For your person and activity</b> (an elder's walk, kids' play, a run), it finds the window with the least PM2.5 breathed and the best chance of staying under their limit.</li>
-          <li><b>Ask Saans</b> is a Strands agent on Amazon Bedrock (Nova) that calls these same tools. <b>Alerts</b> go out at 8 PM through Amazon SNS.</li>
+          <li><b>Alerts</b> go out at 8 PM through Amazon SNS with tomorrow's best window.{window.SAANS?.agent && <> <b>Ask Saans</b> is a Strands agent on Amazon Bedrock (Nova) that calls these same tools.</>}</li>
         </ol>
         <img className="arch" src="/architecture.svg" alt="Architecture" />
       </section>
