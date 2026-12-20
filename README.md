@@ -1,6 +1,6 @@
 # Saans (साँस) · the cleanest hours to breathe this winter
 
-**Live:** https://main.d12hd1kq7m4dz2.amplifyapp.com · **Demo video:** _VIDEO_URL_
+**Live:** https://main.d12hd1kq7m4dz2.amplifyapp.com · **Demo video:** https://youtu.be/WBgeKPNu1Ww
 
 Every winter, North India's air gets trapped under a cold lid of air. The worst hours are often early morning,
 exactly when grandparents go for their walk, kids go to school and teams practise. Saans reads **550+ live PM2.5
@@ -116,7 +116,7 @@ Retrain: `python ml/fetch_history.py && python ml/train.py`.
 
 ## AI tools used
 
-Built with **Claude** (Anthropic) as a coding assistant, through the OpenBot agent app, for code, data pipeline and
+Built with **Claude** (Anthropic) as a coding assistant, through the OpenBot agent app, for code, data pipeline, demo video and
 docs.
 
 ## Data credits
