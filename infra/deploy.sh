@@ -37,8 +37,15 @@ API=$(out ApiBase); AGENT=$(out AgentUrl)
 # Set ENABLE_AGENT=true once Amazon Bedrock access is granted; without it the chat tab stays hidden.
 [ "${ENABLE_AGENT:-false}" = "true" ] || AGENT=""
 
+# Map tiles: a browser key that can only fetch Amazon Location map tiles, and only from this site.
+MAP_KEY_NAME=$STACK-web-map
+aws location describe-key --key-name $MAP_KEY_NAME --region $REGION >/dev/null 2>&1 || \
+  aws location create-key --key-name $MAP_KEY_NAME --no-expiry --region $REGION --restrictions \
+    "AllowActions=geo-maps:GetTile,AllowResources=arn:aws:geo-maps:$REGION::provider/default,AllowReferers=$PUBLIC_URL/*,http://localhost:5173/*" >/dev/null
+MAP_KEY=$(aws location describe-key --key-name $MAP_KEY_NAME --region $REGION --query Key --output text | tr -d '\r')
+
 (cd frontend && npm run build)
-echo "window.SAANS={api:'$API',agent:'$AGENT'}" > frontend/dist/config.js
+echo "window.SAANS={api:'$API',agent:'$AGENT',region:'$REGION',mapKey:'$MAP_KEY'}" > frontend/dist/config.js
 aws s3 sync frontend/dist s3://$SITE_BUCKET --delete --region $REGION
 [ "$DIST" = "none" ] || aws cloudfront create-invalidation --distribution-id $DIST --paths "/*" >/dev/null
 

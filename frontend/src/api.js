@@ -1,4 +1,5 @@
 const cfg = window.SAANS || { api: '/api', agent: '/agent' }
+export const mapStyle = cfg.mapKey && `https://maps.geo.${cfg.region || 'ap-south-1'}.amazonaws.com/v2/styles/Monochrome/descriptor?key=${cfg.mapKey}&color-scheme=Light&political-view=IND`
 async function j(url, opts) {
   const r = await fetch(url, opts)
   const b = await r.json().catch(() => ({}))

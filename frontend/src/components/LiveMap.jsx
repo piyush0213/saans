@@ -1,5 +1,6 @@
 import React from 'react'
-import { MapContainer, TileLayer, CircleMarker, Popup } from 'react-leaflet'
+import { MapContainer, CircleMarker, Popup } from 'react-leaflet'
+import BaseMap from './BaseMap.jsx'
 import { band, BANDS } from '../api.js'
 
 export default function LiveMap({ stations, onPick }) {
@@ -11,7 +12,7 @@ export default function LiveMap({ stations, onPick }) {
         <span className="legend">{BANDS.map(([hi, l, c]) => <span key={l}><i style={{ background: c }} />{l}</span>)}<span><i className="hollow" />older than 3 h</span></span>
       </div>
       <MapContainer center={[23.5, 80]} zoom={5} style={{ height: '70vh', borderRadius: 12 }}>
-        <TileLayer url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png" attribution="© OpenStreetMap © CARTO" />
+        <BaseMap />
         {stations.stations.map((s) => (
           <CircleMarker key={s.id} center={[s.lat, s.lon]} radius={6}
             pathOptions={{ color: s.age_h > 3 ? '#555' : '#fff', weight: s.age_h > 3 ? 2 : 1, fillColor: band(s.now).colour, fillOpacity: s.age_h > 3 ? 0.35 : 0.95 }}>

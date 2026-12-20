@@ -1,5 +1,6 @@
 import React from 'react'
-import { MapContainer, TileLayer, CircleMarker, Tooltip, Circle } from 'react-leaflet'
+import { MapContainer, CircleMarker, Tooltip, Circle } from 'react-leaflet'
+import BaseMap from './BaseMap.jsx'
 import { band } from '../api.js'
 
 const LVL = { high: ['High', '#2e9d5b'], medium: ['Medium', '#f2a33a'], low: ['Low', '#d8432f'] }
@@ -34,7 +35,7 @@ export default function Trust({ res }) {
         </table>
         <div className="mini">
           <MapContainer center={[p.lat, p.lon]} zoom={11} scrollWheelZoom={false} style={{ height: '100%' }}>
-            <TileLayer url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png" attribution="© OpenStreetMap © CARTO" />
+            <BaseMap />
             <Circle center={[p.lat, p.lon]} radius={350} pathOptions={{ color: '#2741b8', fillOpacity: 0.6 }} />
             {res.near.map((s) => <NearDot key={s.id} s={s} all={res} />)}
           </MapContainer>
