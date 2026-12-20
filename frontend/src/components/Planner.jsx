@@ -106,7 +106,7 @@ function Hero({ stations }) {
     <div className="panel hero">
       <h1>Winter smog isn't the same all day.<br /><span>Saans finds the hours when it lets up.</span></h1>
       <p>Every winter, the air over North India gets trapped under a cold lid. Early morning, when grandparents walk and kids head to school,
-        is often the dirtiest hour. Saans reads {stations?.stations?.length || '570+'} government air monitors every hour, forecasts the next
+        is often the dirtiest hour. Saans reads {stations?.stations?.length || '570+'} live air monitors (mostly government) every hour, forecasts the next
         72 hours with a machine-learning model, and tells you the cleanest window for the people you care about.</p>
       {cities && (
         <div className="cities">

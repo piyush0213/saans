@@ -3,8 +3,8 @@
 **Live:** https://main.d12hd1kq7m4dz2.amplifyapp.com · **Demo video:** _VIDEO_URL_
 
 Every winter, North India's air gets trapped under a cold lid of air. The worst hours are often early morning,
-exactly when grandparents go for their walk, kids go to school and teams practise. Saans reads **every government
-PM2.5 monitor in India every hour**, forecasts the next **72 hours** with a machine-learning model, and tells you the
+exactly when grandparents go for their walk, kids go to school and teams practise. Saans reads **550+ live PM2.5
+monitors across India every hour** (mostly government), forecasts the next **72 hours** with a machine-learning model, and tells you the
 cleanest window for *the person* going out and *what they are doing*, plus how sure it is.
 
 > Built for WeMakeDevs × AWS **Winter Hacks** (Bharat Builds Tour). Theme fit: winter smog season in India.
@@ -17,7 +17,7 @@ cleanest window for *the person* going out and *what they are doing*, plus how s
 | **Plan my outing** | Pick a place, a person (elder, kids, asthma/COPD, pregnant, adult) and an activity (walk, run, cricket, kids' play, airing the house, two-wheeler). Get the best window for today, tomorrow and the day after, the window to avoid, the chance it stays under that person's limit, and how much less PM2.5 they breathe than at their usual time. |
 | **How sure are we?** | Every answer shows which monitors it used, how far away they are, how old their last reading is, and a confidence level. A distant or hours-old reading counts for less, and the weather model takes over. |
 | **Compare places** | Two to four grounds or parks, ranked by their cleanest window and how sure each one is. For captains, schools and families. |
-| **Live map** | All ~578 monitors, coloured by band; faded if the reading is stale. |
+| **Live map** | All 550+ monitors, coloured by band; faded if the reading is stale. |
 | **8 PM alerts** | Tomorrow's best window by email through **Amazon SNS**. |
 | **Live scoreboard** | Every hour Saans grades its own past forecasts against what the monitors later read, next to Copernicus CAMS and "same as now". |
 
