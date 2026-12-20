@@ -44,7 +44,7 @@ export default function App() {
       <footer>
         Live readings: CPCB &amp; state pollution boards via <a href="https://openaq.org" target="_blank">OpenAQ</a>.
         Forecast inputs: Copernicus CAMS &amp; weather via <a href="https://open-meteo.com" target="_blank">Open-Meteo</a>.
-        Model trained on the OpenAQ archive on the AWS Open Data Registry. Runs on AWS Lambda, API Gateway, S3, DynamoDB, EventBridge, SNS and Amplify Hosting.
+        Model trained on the OpenAQ archive on the AWS Open Data Registry. Runs on AWS Lambda, API Gateway, S3, DynamoDB, EventBridge, SNS, Location Service and Amplify Hosting.
         <br />Saans is a planning aid, not medical advice.
       </footer>
     </div>

@@ -19,7 +19,7 @@
   <rect class="b o" x="540" y="250" width="180" height="62" rx="12"/><text x="554" y="274" class="t">Amazon DynamoDB</text><text x="554" y="294" class="s">alert subscribers</text>
 
   <text x="780" y="24" class="h">SERVE</text>
-  <rect class="b o" x="780" y="36" width="140" height="62" rx="12"/><text x="794" y="60" class="t">API Gateway</text><text x="794" y="80" class="s">+ Lambda: api</text>
+  <rect class="b o" x="780" y="36" width="140" height="62" rx="12"/><text x="794" y="60" class="t">API Gateway</text><text x="794" y="80" class="s">Lambda: api + Location</text>
   <rect class="b" x="780" y="112" width="140" height="80" rx="12" stroke-dasharray="5 4"/><text x="794" y="136" class="t">Lambda: agent</text><text x="794" y="156" class="s">Strands Agents</text><text x="794" y="174" class="s">off: Bedrock pending</text>
   <rect class="b o" x="780" y="250" width="140" height="80" rx="12"/><text x="794" y="274" class="t">Lambda: alerts</text><text x="794" y="294" class="s">8 PM IST digest</text><text x="794" y="312" class="s">via Amazon SNS</text>
 

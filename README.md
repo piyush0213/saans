@@ -85,6 +85,7 @@ where "same as now" also means "same hour yesterday" and the last two days were 
 | **Amazon S3** | Forecasts, history, scoreboard |
 | **AWS Amplify Hosting** | Serves the React site over HTTPS |
 | **Amazon API Gateway** (HTTP API) | `/api/*` to the api Lambda |
+| **Amazon Location Service** | Place search: parks, grounds, sectors and neighbourhoods |
 | **Amazon DynamoDB** | Alert subscribers |
 | **Amazon SNS** | Alert emails, one filter policy per subscriber |
 | **AWS Secrets Manager** | The OpenAQ API key |

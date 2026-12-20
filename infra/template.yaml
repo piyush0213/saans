@@ -104,6 +104,9 @@ Resources:
             - Effect: Allow
               Action: [sns:Subscribe]
               Resource: !Ref DigestTopic
+            - Effect: Allow
+              Action: [geo-places:Suggest]
+              Resource: !Sub "arn:${AWS::Partition}:geo-places:${AWS::Region}::provider/default"
       Events:
         Api:
           Type: HttpApi
@@ -115,6 +118,7 @@ Resources:
   HttpApi:
     Type: AWS::Serverless::HttpApi
     Properties:
+      DefaultRouteSettings: {ThrottlingRateLimit: 30, ThrottlingBurstLimit: 60}
       CorsConfiguration: {AllowOrigins: ["*"], AllowMethods: [GET, POST, OPTIONS], AllowHeaders: [content-type]}
 
   # Ask Saans: Strands agent on Amazon Bedrock (Nova) calling the same forecast tools.
@@ -138,6 +142,9 @@ Resources:
             - Effect: Allow
               Action: [bedrock:InvokeModel, bedrock:InvokeModelWithResponseStream, bedrock:Converse, bedrock:ConverseStream]
               Resource: "*"
+            - Effect: Allow
+              Action: [geo-places:Suggest]
+              Resource: !Sub "arn:${AWS::Partition}:geo-places:${AWS::Region}::provider/default"
 
   # 8 PM IST: tomorrow's best window to every subscriber (SNS email, per-subscriber filter policy).
   AlertsFunction:

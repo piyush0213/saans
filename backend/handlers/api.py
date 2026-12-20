@@ -3,7 +3,7 @@ import base64, json, os, re, sys, time, traceback, uuid
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from saans import openmeteo, service, store  # noqa: E402
+from saans import places as place_search, service, store  # noqa: E402
 
 TABLE = os.environ.get("TABLE")
 TOPIC = os.environ.get("TOPIC_ARN")
@@ -62,7 +62,7 @@ def handler(event, context):
             return _resp(200, service.compare(places, q.get("activity", "sport"), q.get("profile", "adult"),
                                               _f(q, "duration", 2, int), _f(q, "day", 0, int)))
         if path.endswith("/geocode"):
-            return _resp(200, {"results": openmeteo.geocode(q.get("q", ""))}, cache=86400)
+            return _resp(200, {"results": place_search.search(q.get("q", ""))}, cache=86400)
         if path.endswith("/cities"):
             return _resp(200, service.city_summary(), cache=300)
         if path.endswith("/scoreboard"):

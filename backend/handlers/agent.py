@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from strands import Agent, tool  # noqa: E402
 from strands.models import BedrockModel  # noqa: E402
 
-from saans import aqi, openmeteo, service  # noqa: E402
+from saans import places as place_search, service  # noqa: E402
 
 MODEL_ID = os.environ.get("MODEL_ID", "apac.amazon.nova-pro-v1:0")
 REGION = os.environ.get("BEDROCK_REGION", os.environ.get("AWS_REGION", "ap-south-1"))
@@ -56,7 +56,7 @@ def find_place(name: str) -> list:
     Args:
         name: Place name, e.g. "Lodhi Garden Delhi" or "Dwarka".
     """
-    return openmeteo.geocode(name, count=4)
+    return place_search.search(name, count=4)
 
 
 @tool
